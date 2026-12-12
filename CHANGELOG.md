@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026.12.12.23.02
+
+- Bump Hugo version to v0.172.1
+- Upgrade theme to the plain CSS version (no Sass needed), with the new template structure and fixes for Hugo v0.170+
+- Replace deprecated `languageCode` with `locale`
+- Fix duplicate About and Terms pages caused by aliases pointing at their own URLs
+
 ## 2026.08.24.23.20
 
 - Add "Find your terminal" post on running a framework-free zsh setup and the supply-chain/attack-surface tradeoffs of frameworks

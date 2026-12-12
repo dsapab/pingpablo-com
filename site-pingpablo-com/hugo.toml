@@ -2,7 +2,7 @@
 # Basic site configuration
 # baseURL = "https://pingpablo.com"
 title   = "$>sh 'hello-friend.sh'"
-languageCode = "en-us"
+locale       = "en-us"
 
 
 ##################################################################
