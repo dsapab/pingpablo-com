@@ -2,7 +2,7 @@
 # 2026 Pablo - HUGO MAKEFILE
 
 HUGO_VERSION := v0.172.1
-PAGEFIND_VERSION := 1.4.0
+PAGEFIND_VERSION := 1.6.0
 
 ## 
 # Sanity checks

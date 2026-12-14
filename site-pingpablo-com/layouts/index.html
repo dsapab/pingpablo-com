@@ -4,7 +4,7 @@
 
 {{ define "main" }}
     <main aria-role="main" class="content-center">
-        <script src="https://unpkg.com/typeit@8.8.6/dist/index.umd.js"></script>
+        <script src="https://unpkg.com/typeit@8.8.7/dist/index.umd.js" integrity="sha384-2L9OliLp4tUH/cD1PH+CJLEGUabJ8W7Hh9p5R6pewFVqCNOEyYmMJDWX/yBFByV2" crossorigin="anonymous"></script>
         <div>
             {{ if .Site.Params.Portrait.Path }}
                {{ $portrait := resources.Get .Site.Params.Portrait.Path }}

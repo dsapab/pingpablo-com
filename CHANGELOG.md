@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026.12.14.21.56
+
+- Bump Pagefind version to 1.6.0
+- Bump TypeitJS version to 8.8.7 and add a subresource integrity hash to its script tag
+- Bump `actions/checkout` to v7 in the deploy workflow
+
 ## 2026.12.12.23.02
 
 - Bump Hugo version to v0.172.1

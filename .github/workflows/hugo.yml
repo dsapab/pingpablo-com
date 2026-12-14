@@ -30,7 +30,7 @@ jobs:
 
       # Checkout sub-modules (in case present)
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
 
