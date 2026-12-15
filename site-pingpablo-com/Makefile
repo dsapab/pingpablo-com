@@ -30,7 +30,7 @@ endif
 
 ## 
 # PHONY Targets - will always run
-.PHONY: prechecks site test clean newpost install buildindex
+.PHONY: prechecks site test clean newpost install buildindex update-typeit
 
 ## 
 # Targets
@@ -84,6 +84,10 @@ buildindex:
 	@sleep 2
 	@./tools/pagefind-build.sh $(PAGEFIND_VERSION)
 	@echo -e "\n[OK] - Index creation completed!"
+
+update-typeit:
+	@printf "\nChecking TypeIt...\n"
+	@./tools/update-typeit.sh
 
 all: site
 	@echo -e "\n[OK] - Build completed!"

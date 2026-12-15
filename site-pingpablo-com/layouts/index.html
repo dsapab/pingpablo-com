@@ -4,16 +4,10 @@
 
 {{ define "main" }}
     <main aria-role="main" class="content-center">
-        {{- /*
-            Subresource Integrity: the browser hashes the downloaded script and
-            only runs it if the hash matches, so a tampered CDN file is blocked.
-            After changing the TypeIt version, regenerate the hash or the script
-            is blocked without a visible error (see the browser console):
-              curl -sL https://unpkg.com/typeit@<VERSION>/dist/index.umd.js \
-                | openssl dgst -sha384 -binary | openssl base64 -A
-            Then set integrity="sha384-<HASH>".
-        */}}
-        <script src="https://unpkg.com/typeit@8.8.7/dist/index.umd.js" integrity="sha384-2L9OliLp4tUH/cD1PH+CJLEGUabJ8W7Hh9p5R6pewFVqCNOEyYmMJDWX/yBFByV2" crossorigin="anonymous"></script>
+        {{- /* TypeIt is self-hosted: run `make update-typeit` to update it. */}}
+        {{- $typeit := resources.Get "js/typeit.umd.js" }}
+        {{- if not $typeit }}{{ errorf "assets/js/typeit.umd.js is missing: run make update-typeit" }}{{ end }}
+        <script src="{{ ($typeit | fingerprint).RelPermalink }}"></script>
         <div>
             {{ if .Site.Params.Portrait.Path }}
                {{ $portrait := resources.Get .Site.Params.Portrait.Path }}

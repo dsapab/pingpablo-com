@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026.12.15.12.17
+
+- Self-host TypeitJS (8.8.7) instead of loading it from unpkg, served through Hugo with a fingerprinted filename
+- Add `make update-typeit` and `tools/update-typeit.sh` to update TypeitJS, verifying the npm release against the registry's SHA-512 checksum
+
 ## 2026.12.14.21.56
 
 - Bump Pagefind version to 1.6.0
