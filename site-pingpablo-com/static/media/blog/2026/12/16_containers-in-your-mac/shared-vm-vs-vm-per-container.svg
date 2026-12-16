@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">One shared VM compared with one VM per container</title>
+  <desc id="d">Left: Docker Desktop, Colima and Podman run one long-lived Linux VM, sized up front, where every container shares one Linux kernel, so a kernel exploit reaches every container. Right: Apple container boots a micro VM per container, each with its own Linux kernel, vminitd as PID 1 talking gRPC over vsock, and an ext4 root filesystem on a virtio block device, so a kernel exploit stays inside one VM.</desc>
+  <rect width="1200" height="800" rx="18" fill="#f4f7f5"/>
+
+  <!-- ===== Left: shared VM ===== -->
+  <text x="300" y="48" text-anchor="middle" font-size="27" font-weight="700" fill="#1d1d1f">One shared VM</text>
+  <text x="300" y="76" text-anchor="middle" font-size="20" fill="#444">Docker Desktop, Colima, Podman</text>
+
+  <rect x="30" y="96" width="540" height="440" rx="12" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.8"/>
+  <text x="300" y="128" text-anchor="middle" font-size="20" font-weight="700" fill="#1d1d1f">Long-lived Linux VM</text>
+  <text x="300" y="152" text-anchor="middle" font-size="20" fill="#444">sized up front, e.g. 4 CPUs and 8 GB</text>
+
+  <g text-anchor="middle" fill="#1d1d1f">
+    <rect x="52"  y="172" width="158" height="112" rx="8" fill="#e8e8e8" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="131" y="222" font-size="20" font-weight="600">Container</text>
+    <text x="131" y="248" font-size="19" fill="#444">namespaces</text>
+    <text x="131" y="268" font-size="19" fill="#444">+ cgroups</text>
+
+    <rect x="221" y="172" width="158" height="112" rx="8" fill="#e8e8e8" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="300" y="222" font-size="20" font-weight="600">Container</text>
+    <text x="300" y="248" font-size="19" fill="#444">namespaces</text>
+    <text x="300" y="268" font-size="19" fill="#444">+ cgroups</text>
+
+    <rect x="390" y="172" width="158" height="112" rx="8" fill="#e8e8e8" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="469" y="222" font-size="20" font-weight="600">Container</text>
+    <text x="469" y="248" font-size="19" fill="#444">namespaces</text>
+    <text x="469" y="268" font-size="19" fill="#444">+ cgroups</text>
+
+    <rect x="52" y="300" width="496" height="56" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="300" y="335" font-size="19" font-weight="600">dockerd / containerd / runc</text>
+
+    <rect x="52" y="372" width="496" height="92" rx="8" fill="#fbdede" stroke="#b3261e" stroke-width="2"/>
+    <text x="300" y="410" font-size="22" font-weight="700">One shared Linux kernel</text>
+    <text x="300" y="440" font-size="20" fill="#8a1c15">a kernel exploit here reaches every container</text>
+
+    <text x="300" y="506" font-size="20" fill="#444">idle between jobs, still booted</text>
+  </g>
+
+  <rect x="30" y="556" width="540" height="62" rx="10" fill="#e4e3f5" stroke="#2b2b2b" stroke-width="1.6"/>
+  <text x="300" y="584" text-anchor="middle" font-size="19" font-weight="600" fill="#1d1d1f">One VMM process</text>
+  <text x="300" y="606" text-anchor="middle" font-size="19" fill="#444">Docker VMM, krunkit, QEMU or Virtualization.framework</text>
+
+  <!-- ===== Right: VM per container ===== -->
+  <text x="900" y="48" text-anchor="middle" font-size="27" font-weight="700" fill="#1d1d1f">One VM per container</text>
+  <text x="900" y="76" text-anchor="middle" font-size="20" fill="#444">Apple container</text>
+
+  <g text-anchor="middle" fill="#1d1d1f">
+    <!-- VM 1 -->
+    <rect x="630" y="96" width="172" height="440" rx="12" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.8"/>
+    <text x="716" y="128" font-size="20" font-weight="700">Micro VM</text>
+    <text x="716" y="152" font-size="19" fill="#444">own IP</text>
+    <rect x="644" y="172" width="144" height="112" rx="8" fill="#00e0bd" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="716" y="222" font-size="20" font-weight="600">Container</text>
+    <text x="716" y="248" font-size="19">namespaces</text>
+    <text x="716" y="268" font-size="19">+ cgroups</text>
+    <rect x="644" y="300" width="144" height="56" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="716" y="324" font-size="20" font-weight="600">vminitd</text>
+    <text x="716" y="345" font-size="18" fill="#444">gRPC, vsock</text>
+    <rect x="644" y="372" width="144" height="92" rx="8" fill="#c9f5ea" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="716" y="410" font-size="19" font-weight="700">Linux kernel</text>
+    <text x="716" y="438" font-size="18" fill="#444">one per VM</text>
+    <rect x="644" y="476" width="144" height="46" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="716" y="505" font-size="19">ext4 rootfs</text>
+
+    <!-- VM 2 -->
+    <rect x="814" y="96" width="172" height="440" rx="12" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.8"/>
+    <text x="900" y="128" font-size="20" font-weight="700">Micro VM</text>
+    <text x="900" y="152" font-size="19" fill="#444">own IP</text>
+    <rect x="828" y="172" width="144" height="112" rx="8" fill="#00e0bd" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="900" y="222" font-size="20" font-weight="600">Container</text>
+    <text x="900" y="248" font-size="19">namespaces</text>
+    <text x="900" y="268" font-size="19">+ cgroups</text>
+    <rect x="828" y="300" width="144" height="56" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="900" y="324" font-size="20" font-weight="600">vminitd</text>
+    <text x="900" y="345" font-size="18" fill="#444">gRPC, vsock</text>
+    <rect x="828" y="372" width="144" height="92" rx="8" fill="#c9f5ea" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="900" y="410" font-size="19" font-weight="700">Linux kernel</text>
+    <text x="900" y="438" font-size="18" fill="#444">one per VM</text>
+    <rect x="828" y="476" width="144" height="46" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="900" y="505" font-size="19">ext4 rootfs</text>
+
+    <!-- VM 3 -->
+    <rect x="998" y="96" width="172" height="440" rx="12" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.8"/>
+    <text x="1084" y="128" font-size="20" font-weight="700">Micro VM</text>
+    <text x="1084" y="152" font-size="19" fill="#444">own IP</text>
+    <rect x="1012" y="172" width="144" height="112" rx="8" fill="#00e0bd" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="1084" y="222" font-size="20" font-weight="600">Container</text>
+    <text x="1084" y="248" font-size="19">namespaces</text>
+    <text x="1084" y="268" font-size="19">+ cgroups</text>
+    <rect x="1012" y="300" width="144" height="56" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="1084" y="324" font-size="20" font-weight="600">vminitd</text>
+    <text x="1084" y="345" font-size="18" fill="#444">gRPC, vsock</text>
+    <rect x="1012" y="372" width="144" height="92" rx="8" fill="#c9f5ea" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="1084" y="410" font-size="19" font-weight="700">Linux kernel</text>
+    <text x="1084" y="438" font-size="18" fill="#444">one per VM</text>
+    <rect x="1012" y="476" width="144" height="46" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="1084" y="505" font-size="19">ext4 rootfs</text>
+  </g>
+
+  <rect x="630" y="556" width="540" height="62" rx="10" fill="#c9f5ea" stroke="#2b2b2b" stroke-width="1.6"/>
+  <text x="900" y="584" text-anchor="middle" font-size="19" font-weight="600" fill="#1d1d1f">One VMM process per container</text>
+  <text x="900" y="606" text-anchor="middle" font-size="19" fill="#444">Virtualization.framework, driven by container-runtime-linux</text>
+
+  <!-- ===== shared base ===== -->
+  <rect x="30" y="636" width="1140" height="56" rx="10" fill="#e4e3f5" stroke="#2b2b2b" stroke-width="1.6"/>
+  <text x="600" y="671" text-anchor="middle" font-size="20" font-weight="700" fill="#1d1d1f">Hypervisor.framework on XNU</text>
+  <rect x="30" y="704" width="1140" height="56" rx="10" fill="#2b2b2b"/>
+  <text x="600" y="739" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">Apple silicon</text>
+
+  <!-- blast radius captions -->
+  <text x="300" y="786" text-anchor="middle" font-size="20" font-weight="600" fill="#8a1c15">Kernel escape: every container</text>
+  <text x="900" y="786" text-anchor="middle" font-size="20" font-weight="600" fill="#0b7a68">Kernel escape: one container</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">The virtualisation stack on a Mac</title>
+  <desc id="d">Apple silicon at the bottom, then the XNU kernel, then Hypervisor.framework. Virtualization.framework sits on top of Hypervisor.framework. Apple container, Docker Desktop's Apple Virtualization backend, Lima and Colima in vz mode, Podman applehv, UTM Apple mode and Tart use Virtualization.framework. QEMU, libkrun through krunkit, and Docker VMM bring their own device models and use Hypervisor.framework directly.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L9,5 L0,10" fill="none" stroke="#2b2b2b" stroke-width="1.8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="720" rx="18" fill="#f4f7f5"/>
+
+  <text x="600" y="52" text-anchor="middle" font-size="32" font-weight="700" fill="#1d1d1f">Who uses which layer on a Mac</text>
+
+  <!-- group labels -->
+  <text x="380" y="98" text-anchor="middle" font-size="19" font-weight="600" fill="#0b7a68">Use Apple's VMM</text>
+  <text x="960" y="98" text-anchor="middle" font-size="19" font-weight="600" fill="#5a4fb0">Bring their own VMM</text>
+
+  <!-- left consumers: Virtualization.framework users -->
+  <g font-size="19" fill="#1d1d1f" text-anchor="middle">
+    <rect x="40"  y="114" width="214" height="62" rx="8" fill="#00e0bd" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="147" y="144" font-weight="700">Apple container</text>
+    <text x="147" y="166" font-size="19">VM per container</text>
+
+    <rect x="273" y="114" width="214" height="62" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="380" y="144" font-weight="600">Docker Desktop</text>
+    <text x="380" y="166" font-size="19">Apple VZ backend</text>
+
+    <rect x="506" y="114" width="214" height="62" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="613" y="144" font-weight="600">Lima / Colima</text>
+    <text x="613" y="166" font-size="19">--vm-type vz</text>
+
+    <rect x="40"  y="188" width="214" height="62" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="147" y="218" font-weight="600">Podman</text>
+    <text x="147" y="240" font-size="19">applehv (vfkit)</text>
+
+    <rect x="273" y="188" width="214" height="62" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="380" y="218" font-weight="600">UTM</text>
+    <text x="380" y="240" font-size="19">Apple mode</text>
+
+    <rect x="506" y="188" width="214" height="62" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="613" y="218" font-weight="600">Tart</text>
+    <text x="613" y="240" font-size="19">macOS and Linux VMs</text>
+  </g>
+
+  <!-- right consumers: Hypervisor.framework users -->
+  <g font-size="19" fill="#1d1d1f" text-anchor="middle">
+    <rect x="760" y="114" width="191" height="62" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="855" y="144" font-weight="600">QEMU</text>
+    <text x="855" y="166" font-size="19">-accel hvf</text>
+
+    <rect x="969" y="114" width="191" height="62" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="1064" y="144" font-weight="600">libkrun / krunkit</text>
+    <text x="1064" y="166" font-size="19">Podman 6 default</text>
+
+    <rect x="760" y="188" width="191" height="62" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="855" y="218" font-weight="600">Docker VMM</text>
+    <text x="855" y="240" font-size="19">Docker's own VMM</text>
+
+    <rect x="969" y="188" width="191" height="62" rx="8" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.5"/>
+    <text x="1064" y="218" font-weight="600">UTM / Colima</text>
+    <text x="1064" y="240" font-size="19">QEMU mode</text>
+  </g>
+
+  <!-- arrows from consumers -->
+  <line x1="380" y1="256" x2="380" y2="286" stroke="#2b2b2b" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="960" y1="256" x2="960" y2="286" stroke="#2b2b2b" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- Virtualization.framework -->
+  <rect x="40" y="294" width="680" height="96" rx="10" fill="#c9f5ea" stroke="#2b2b2b" stroke-width="1.8"/>
+  <text x="380" y="332" text-anchor="middle" font-size="26" font-weight="700" fill="#1d1d1f">Virtualization.framework</text>
+  <text x="380" y="356" text-anchor="middle" font-size="19" fill="#2b2b2b">Complete VMM. Apple supplies the virtio devices:</text>
+  <text x="380" y="378" text-anchor="middle" font-size="19" fill="#2b2b2b">block, net (vmnet), virtiofs, vsock, balloon, Rosetta share</text>
+
+  <!-- right note: own device model -->
+  <rect x="760" y="294" width="400" height="96" rx="10" fill="none" stroke="#5a4fb0" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="960" y="328" text-anchor="middle" font-size="18" font-weight="600" fill="#5a4fb0">Own device model in user space</text>
+  <text x="960" y="352" text-anchor="middle" font-size="19" fill="#2b2b2b">firmware, disks, network, file sharing,</text>
+  <text x="960" y="374" text-anchor="middle" font-size="19" fill="#2b2b2b">memory reclaim: written by the tool</text>
+
+  <line x1="380" y1="390" x2="380" y2="406" stroke="#2b2b2b" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="960" y1="390" x2="960" y2="406" stroke="#2b2b2b" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- Hypervisor.framework -->
+  <rect x="40" y="414" width="1120" height="90" rx="10" fill="#e4e3f5" stroke="#2b2b2b" stroke-width="1.8"/>
+  <text x="600" y="452" text-anchor="middle" font-size="26" font-weight="700" fill="#1d1d1f">Hypervisor.framework</text>
+  <text x="600" y="482" text-anchor="middle" font-size="19" fill="#2b2b2b">vCPUs, guest memory mapping, VM exits. The only public way to reach the virtualisation hardware.</text>
+
+  <!-- XNU -->
+  <rect x="40" y="520" width="1120" height="80" rx="10" fill="#ffffff" stroke="#2b2b2b" stroke-width="1.8"/>
+  <text x="600" y="554" text-anchor="middle" font-size="24" font-weight="700" fill="#1d1d1f">XNU, the macOS kernel</text>
+  <text x="600" y="582" text-anchor="middle" font-size="19" fill="#2b2b2b">Mach-O binaries, BSD syscalls. No namespaces, no cgroups, so no Linux containers.</text>
+
+  <!-- Apple silicon -->
+  <rect x="40" y="616" width="1120" height="80" rx="10" fill="#2b2b2b" stroke="#2b2b2b" stroke-width="1.8"/>
+  <text x="600" y="650" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">Apple silicon</text>
+  <text x="600" y="678" text-anchor="middle" font-size="19" fill="#e6e6e6">ARM virtualisation extensions: EL2 and stage-2 page tables</text>
+</svg>
