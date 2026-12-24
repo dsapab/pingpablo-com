@@ -45,7 +45,16 @@ jobs:
         env:
           HUGO_ENVIRONMENT: production
           BASE_URL: ${{ steps.pages.outputs.base_url }}/
+          # Test site only: no comment box, as it would post to the production threads
+          HUGO_PARAMS_GISCUS_REPO: ""
         run: make build
+
+      # Test site only: keep it out of search engines
+      - name: Add noindex
+        working-directory: site-pingpablo-com/public
+        run: |
+          find . -name '*.html' -exec sed -i '0,/<head>/s/<head>/<head><meta name=robots content=noindex>/' {} +
+          grep -q 'content=noindex' index.html
 
       - name: Upload site
         if: github.ref == 'refs/heads/dev'
