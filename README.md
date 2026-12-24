@@ -2,6 +2,11 @@
 
 ## [pingpablo.com](https://pingpablo.com)
 
+<p align="center">
+  <a href="https://github.com/dsapab/pingpablo-com/actions/workflows/hugo.yml?query=branch%3Amain"><img alt="Build on main" src="https://img.shields.io/github/actions/workflow/status/dsapab/pingpablo-com/hugo.yml?branch=main&amp;label=main&amp;logo=github"></a>
+  <a href="https://github.com/dsapab/pingpablo-com/actions/workflows/pages.yml?query=branch%3Adev"><img alt="Build on dev" src="https://img.shields.io/github/actions/workflow/status/dsapab/pingpablo-com/pages.yml?branch=dev&amp;label=dev&amp;logo=github"></a>
+</p>
+
 Welcome to my personal site, where you will find content about IT, Linux, Info Sec, Networking and Cloud computing. I will try to share what I have learned during my journey, playing around with computers. I may not post very often, but I want to crate a space for myself and for anyone that finds tech stuff content useful and enjoyable. I will document my projects and the tools that I daily use, sharing my view on how and why I use them.
 
 ## Contributing
